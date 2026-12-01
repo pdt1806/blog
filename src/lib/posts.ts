@@ -17,6 +17,11 @@ const postsDir = path.join(process.cwd(), "content/");
 
 export function getAllSlugs(section: string): string[] {
   const sectionDir = path.join(postsDir, section);
+
+  if (!fs.existsSync(sectionDir)) {
+    return [];
+  }
+
   return fs
     .readdirSync(sectionDir)
     .filter((file) => file.endsWith(".md"))
