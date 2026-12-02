@@ -1,9 +1,9 @@
-import { MantineProvider } from "@mantine/core";
 import "@mantine/core/styles.css";
 import type { Metadata } from "next";
 import Footer from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 import "./globals.css";
+import Providers from "./providers";
 
 const siteTitle = "stdout: benny's thoughts | Benny Nguyen's personal blog";
 const siteDescription =
@@ -52,11 +52,11 @@ export default function RootLayout({
       <body
         style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
       >
-        <MantineProvider>
+        <Providers>
           <Navbar />
           <main style={{ flex: 1 }}>{children}</main>
           <Footer />
-        </MantineProvider>
+        </Providers>
       </body>
     </html>
   );

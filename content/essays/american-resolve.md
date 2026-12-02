@@ -8,6 +8,10 @@ description:
 pubDate: 2025-02-04
 updatedDate:
 tags: ["English", "Antelope High School"]
+
+coverImage: "/images/essays/american-resolve/cover.jpg"
+coverAlt:
+coverPosition:
 ---
 
 2001 would go down in the history of the United States as the year of a national

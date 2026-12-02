@@ -14,6 +14,7 @@ tags: ["English", "Antelope High School"]
 
 coverImage: "/images/essays/year-of-the-flags/cover.jpg"
 coverAlt: "Credit: Rob Schumacher - USA TODAY Sports"
+coverPosition: "50% 20%"
 ---
 
 The _Stars and Stripes_, the _Tricolor_, and the _Flag of Palestine_ are just a

@@ -1,4 +1,5 @@
 import { Box, Container, Flex, Text } from "@mantine/core";
+import Link from "next/link";
 import { getPostsCount } from "../../lib/posts";
 
 const Footer = () => {
@@ -18,14 +19,14 @@ const Footer = () => {
         >
           <Text c="dimmed">
             &copy; {new Date().getFullYear()}{" "}
-            <a
+            <Link
               href="https://bennynguyen.dev"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "inherit" }}
             >
               Benny Nguyen
-            </a>
+            </Link>
           </Text>
 
           <Text c="dimmed">

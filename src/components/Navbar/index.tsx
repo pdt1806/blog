@@ -1,16 +1,22 @@
 "use client";
 
 import {
-  Anchor,
+  ActionIcon,
   Burger,
+  Button,
   Container,
   Divider,
   Drawer,
   Flex,
   Group,
   ScrollArea,
+  Text,
+  useComputedColorScheme,
+  useMantineColorScheme,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
+import { MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 import classes from "./index.module.css";
 
 const links = [
@@ -23,10 +29,24 @@ export function Navbar() {
   const [opened, { toggle, close }] = useDisclosure(false);
 
   const items = links.map((link) => (
-    <a key={link.label} href={link.link} className={classes.link}>
+    <Link
+      key={link.label}
+      href={link.link}
+      className={classes.link}
+      onClick={close}
+    >
       {link.label}
-    </a>
+    </Link>
   ));
+
+  const { setColorScheme } = useMantineColorScheme();
+  const computedColorScheme = useComputedColorScheme("light", {
+    getInitialValueInEffect: true,
+  });
+
+  const toggleTheme = () => {
+    setColorScheme(computedColorScheme === "dark" ? "light" : "dark");
+  };
 
   return (
     <header className={classes.header}>
@@ -37,16 +57,11 @@ export function Navbar() {
           justify="space-between"
           style={{ flex: 1 }}
         >
-          <Anchor
-            ff="monospace"
-            fz="xl"
-            href="/"
-            fw={700}
-            c="black"
-            style={{ textDecoration: "none" }}
-          >
-            stdout: benny's thoughts
-          </Anchor>
+          <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
+            <Text ff="monospace" fz="xl" fw={700} c="inherit">
+              stdout: benny's thoughts
+            </Text>
+          </Link>
           <Burger
             opened={opened}
             onClick={toggle}
@@ -61,6 +76,19 @@ export function Navbar() {
             {items}
           </Group>
           {/* search bar here */}
+          <ActionIcon
+            size="lg"
+            variant="default"
+            radius="md"
+            onClick={toggleTheme}
+            visibleFrom="sm"
+          >
+            {computedColorScheme === "light" ? (
+              <SunIcon size={18} />
+            ) : (
+              <MoonIcon size={18} />
+            )}
+          </ActionIcon>
         </Group>
       </Container>
 
@@ -68,16 +96,30 @@ export function Navbar() {
         opened={opened}
         onClose={close}
         size="100%"
-        padding="md"
         title="Navigation"
         hiddenFrom="sm"
         zIndex={1000000}
         position="right"
+        p={0}
       >
-        <ScrollArea h="calc(100vh - 80px" mx="-md">
-          <Divider my="sm" />
-          {/* search bar here */}
-          {items}
+        <ScrollArea mx="-md">
+          <Flex direction="column" gap={0} align="stretch">
+            <Divider mb="sm" />
+            {/* search bar here */}
+            {items}
+            <Button
+              mt="md"
+              variant="default"
+              onClick={toggleTheme}
+              style={{
+                width: "calc(100% - var(--mantine-spacing-md) * 2)",
+                marginLeft: "var(--mantine-spacing-md)",
+                marginRight: "var(--mantine-spacing-md)",
+              }}
+            >
+              {computedColorScheme === "light" ? "Theme: Light" : "Theme: Dark"}
+            </Button>
+          </Flex>
         </ScrollArea>
       </Drawer>
     </header>

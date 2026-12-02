@@ -1,4 +1,5 @@
 import { Badge, Box, Container, Image, Text, Title } from "@mantine/core";
+import Link from "next/link";
 import { getAllSlugs, getPostBySlug } from "../../../lib/posts";
 import { createPageMetadata } from "../../../lib/seo";
 import { formatDate } from "../../../lib/utils";
@@ -52,14 +53,20 @@ export default async function ArticlePage({
           h={{ base: 240, md: 360 }}
           mt="-xl"
           mb="xl"
+          style={{
+            objectFit: "cover",
+            objectPosition: post.coverPosition || "center",
+          }}
         />
       )}
       <Container>
-        <a href={`/${section}`}>← Back</a>
+        <Link href={`/${section}`} className="...">
+          ← Back to {section.charAt(0).toUpperCase() + section.slice(1)}
+        </Link>
         {post.tags && post.tags.length > 0 && (
           <Box mt="md">
             {post.tags.map((tag) => (
-              <Badge key={tag} mr="xs" mt="xs" variant="outline" color="gray">
+              <Badge key={tag} mr="xs" mt="xs" variant="outline">
                 {tag}
               </Badge>
             ))}

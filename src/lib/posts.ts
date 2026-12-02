@@ -15,6 +15,7 @@ export type PostMeta = {
   tags?: string[];
   coverImage?: string;
   coverAlt?: string;
+  coverPosition?: string;
 };
 
 const postsDir = path.join(process.cwd(), "content/");
@@ -49,6 +50,7 @@ export async function getPostBySlug(section: string, slug: string) {
     tags: data.tags?.sort() as string[] | undefined,
     coverImage: data.coverImage as string | undefined,
     coverAlt: data.coverAlt as string | undefined,
+    coverPosition: data.coverPosition as string | undefined,
 
     contentHtml: processed.toString(),
   };

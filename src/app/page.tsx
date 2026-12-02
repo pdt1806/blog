@@ -1,4 +1,5 @@
 import { Container, Divider, Text, Title } from "@mantine/core";
+import Link from "next/link";
 import PostsList from "../components/PostsList";
 import { createPageMetadata } from "../lib/seo";
 
@@ -24,20 +25,20 @@ const Home = () => {
         posts that interest you. I hope you find something valuable here!
       </Text>
       <Text mt="md">
-        You can navigate to the <a href="/blogs">Blogs</a> section to read my
-        blog posts, or check out the <a href="/news">News</a> section for the
-        latest updates and announcements. If you want to read some of my essays,
-        head over to the <a href="/essays">Essays</a> section.
+        You can navigate to the <Link href="/blogs">Blogs</Link> section to read
+        my blog posts, or check out the <Link href="/news">News</Link> section
+        for the latest updates and announcements. If you want to read some of my
+        essays, head over to the <Link href="/essays">Essays</Link> section.
       </Text>
       <Text mt="md">
         To visit my personal website, click{" "}
-        <a
+        <Link
           href="https://bennynguyen.dev"
           target="_blank"
           rel="noopener noreferrer"
         >
           here
-        </a>
+        </Link>
         .
       </Text>
       <Text mt="md">
@@ -45,7 +46,9 @@ const Home = () => {
         enjoyable to read!
       </Text>
       <Divider my="xl" />
-      <Title fw={600}>Newest Posts</Title>
+      <Title order={2} fw={600}>
+        Newest Posts
+      </Title>
       <PostsList type="all" cap={10} showType />
     </Container>
   );
