@@ -1,15 +1,40 @@
-import { Box, Container, Text } from "@mantine/core";
+import { Box, Container, Flex, Text } from "@mantine/core";
+import { getPostsCount } from "../../lib/posts";
 
 const Footer = () => {
   return (
     <Box
       component="footer"
-      py="lg"
+      py="xl"
       mt="xl"
       style={{ borderTop: "1px solid #e0e0e0" }}
     >
       <Container>
-        <Text c="dimmed">&copy; {new Date().getFullYear()} Benny Nguyen</Text>
+        <Flex
+          direction={{ base: "column", md: "row" }}
+          justify="space-between"
+          gap={{ base: "xs", md: "none" }}
+          align={{ base: "flex-start", md: "center" }}
+        >
+          <Text c="dimmed">
+            &copy; {new Date().getFullYear()}{" "}
+            <a
+              href="https://bennynguyen.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "inherit" }}
+            >
+              Benny Nguyen
+            </a>
+          </Text>
+
+          <Text c="dimmed">
+            <span style={{ fontFamily: "monospace" }}>
+              {getPostsCount("all")}
+            </span>{" "}
+            posts and counting!
+          </Text>
+        </Flex>
       </Container>
     </Box>
   );

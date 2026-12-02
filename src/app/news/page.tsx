@@ -1,4 +1,12 @@
 import { Container, Text, Title } from "@mantine/core";
+import { createPageMetadata } from "../../lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "News",
+  description:
+    "This is where you'll find the latest updates and announcements.",
+  path: "/news",
+});
 
 const News = () => {
   return (

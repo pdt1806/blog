@@ -1,5 +1,12 @@
 import { Container, Text, Title } from "@mantine/core";
 import PostsList from "../../components/PostsList";
+import { createPageMetadata } from "../../lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Blogs",
+  description: "This is where I share my thoughts, ideas, and experiences.",
+  path: "/blogs",
+});
 
 const Blogs = () => {
   return (

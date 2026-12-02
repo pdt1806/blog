@@ -1,6 +1,6 @@
-// app/[section]/[slug]/page.tsx
-import { Box, Container, Text, Title } from "@mantine/core";
+import { Badge, Box, Container, Image, Text, Title } from "@mantine/core";
 import { getAllSlugs, getPostBySlug } from "../../../lib/posts";
+import { createPageMetadata } from "../../../lib/seo";
 import { formatDate } from "../../../lib/utils";
 
 const SECTIONS = ["blogs", "news", "essays"] as const;
@@ -14,6 +14,27 @@ export async function generateStaticParams() {
   );
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ section: Section; slug: string }>;
+}) {
+  const { section, slug } = await params;
+  const post = await getPostBySlug(section, slug);
+
+  return createPageMetadata({
+    title: post.title,
+    description:
+      post.description?.trim() ||
+      (post.pubDate
+        ? `Published on ${formatDate(post.pubDate)}`
+        : "Read this post on Benny Nguyen's personal blog."),
+    path: `/${section}/${slug}`,
+    image: post.coverImage,
+    type: "article",
+  });
+}
+
 export default async function ArticlePage({
   params,
 }: {
@@ -23,29 +44,50 @@ export default async function ArticlePage({
   const post = await getPostBySlug(section, slug);
 
   return (
-    <Container>
-      <a href={`/${section}`}>← Back</a>
-      <Title fw={600} mt="md">
-        {post.title}
-      </Title>
-      {post.pubDate && (
-        <Title order={4} fw={400} mt="md">
-          {formatDate(post.pubDate)}
-        </Title>
+    <Box>
+      {post.coverImage && (
+        <Image
+          src={post.coverImage}
+          alt={post.coverAlt || "Cover image"}
+          h={{ base: 240, md: 360 }}
+          mt="-xl"
+          mb="xl"
+        />
       )}
-      {post.updatedDate && (
-        <Title order={4} fw={400} mt="xs" fs="italic">
-          Updated: {formatDate(post.updatedDate)}
+      <Container>
+        <a href={`/${section}`}>← Back</a>
+        {post.tags && post.tags.length > 0 && (
+          <Box mt="md">
+            {post.tags.map((tag) => (
+              <Badge key={tag} mr="xs" mt="xs" variant="outline" color="gray">
+                {tag}
+              </Badge>
+            ))}
+          </Box>
+        )}
+        <Title fw={600} mt="md">
+          {post.title}
         </Title>
-      )}
-      <Text mt="xl" fs="italic">
-        {post.description}
-      </Text>
-      <Box
-        mt="xl"
-        style={{ overflowWrap: "anywhere" }}
-        dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-      />
-    </Container>
+        {post.pubDate && (
+          <Title order={4} fw={400} mt="md">
+            {formatDate(post.pubDate)}
+          </Title>
+        )}
+        {post.updatedDate && (
+          <Title order={4} fw={400} mt="xs" fs="italic">
+            Updated: {formatDate(post.updatedDate)}
+          </Title>
+        )}
+        <Text mt="xl" fs="italic">
+          {post.description}
+        </Text>
+        <Box
+          className="post-content"
+          mt="xl"
+          style={{ overflowWrap: "anywhere" }}
+          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+        />
+      </Container>
+    </Box>
   );
 }

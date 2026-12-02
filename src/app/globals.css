@@ -6,3 +6,16 @@ a {
     text-decoration: underline;
   }
 }
+
+.post-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.post-content p:has(> img) > em {
+  display: block;
+  margin-top: -0.75em;
+  text-align: center;
+  opacity: 0.65;
+}
