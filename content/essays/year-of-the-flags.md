@@ -255,8 +255,8 @@ else. Flags, in their many forms, are powerful representations of human
 connection, identity, and hope. They carry with them the history of struggles,
 triumphs, and dreams that shape the world. Life will continue, no matter what
 happens. Let the flags be a representation of different cultures and values that
-harmonize with the common song of humanity, not a symbol of Nguyen 10 hatred and
-division marking the doom of civilization. By understanding the significance of
-the flags, humanity reminds itself of the universal desire that unites people
-all in their pursuit of a better world, a world where the flags they raise truly
-embody peace, unity, and progress for all.
+harmonize with the common song of humanity, not a symbol of hatred and division
+marking the doom of civilization. By understanding the significance of the
+flags, humanity reminds itself of the universal desire that unites people all in
+their pursuit of a better world, a world where the flags they raise truly embody
+peace, unity, and progress for all.

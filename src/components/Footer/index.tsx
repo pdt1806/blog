@@ -29,12 +29,7 @@ const Footer = () => {
             </Link>
           </Text>
 
-          <Text c="dimmed">
-            <span style={{ fontFamily: "monospace" }}>
-              {getPostsCount("all")}
-            </span>{" "}
-            posts and counting!
-          </Text>
+          <Text c="dimmed">{getPostsCount("all")} posts and counting!</Text>
         </Flex>
       </Container>
     </Box>

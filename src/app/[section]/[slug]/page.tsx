@@ -85,13 +85,13 @@ export default async function ArticlePage({
             Updated: {formatDate(post.updatedDate)}
           </Title>
         )}
-        <Text mt="xl" fs="italic">
+        <Text mt="xl" fs="italic" lh={1.75}>
           {post.description}
         </Text>
         <Box
           className="post-content"
           mt="xl"
-          style={{ overflowWrap: "anywhere" }}
+          style={{ overflowWrap: "anywhere", lineHeight: 1.75 }}
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
       </Container>
