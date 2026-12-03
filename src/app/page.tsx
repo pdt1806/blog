@@ -22,7 +22,7 @@ const Home = () => {
       <Text mt="md">
         This is a personal blog where I share my thoughts, ideas, and
         experiences. Feel free to explore the different sections and read the
-        posts that interest you. I hope you find something valuable here!
+        posts that interest you.
       </Text>
       <Text mt="md">
         You can navigate to the <Link href="/blogs">Blogs</Link> section to read
