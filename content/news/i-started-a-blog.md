@@ -2,7 +2,7 @@
 type: news
 title: "I Started a Blog"
 description:
-pubDate: 2026-12-01
+pubDate: 2026-12-02
 updatedDate:
 tags: ["News"]
 ---
@@ -63,6 +63,13 @@ stuff I do, or a place for me to just talk about codes or the industry or the
 job market or whatever. It will be about me, my experience, and how I see the
 world. `stdout` will remind people that yes, I am a Computer Science person. But
 _benny's thoughts_, those are beyond that.
+
+I didn't start this without inspiration. I would like to mention
+[LupLab @ UC Davis](https://luplab.cs.ucdavis.edu/), headed by Professor
+[Joël Porquet-Lupine](https://cs.ucdavis.edu/directory/joel-porquet-lupine).
+Seeing how Professor shares things that are technical and academic, but also
+personal and thoughtful, made me want to do the same. Hopefully I will have a
+chance to talk to him about this blog.
 
 So that's why. I hope I will not neglect this and actually use this blog as a
 place to share what I want to share. And I don't know how this will turn out, or
