@@ -1,9 +1,11 @@
 import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
+import rehypePrettyCode from "rehype-pretty-code";
+import rehypeStringify from "rehype-stringify";
 import { remark } from "remark";
-import gfm from "remark-gfm";
-import html from "remark-html";
+import remarkGfm from "remark-gfm";
+import remarkRehype from "remark-rehype";
 
 export type PostMeta = {
   slug: string;
@@ -16,6 +18,7 @@ export type PostMeta = {
   coverImage?: string;
   coverAlt?: string;
   coverPosition?: string;
+  draft?: boolean;
 };
 
 const postsDir = path.join(process.cwd(), "content/");
@@ -30,6 +33,15 @@ export function getAllSlugs(section: string): string[] {
   return fs
     .readdirSync(sectionDir)
     .filter((file) => file.endsWith(".md"))
+    .filter((file) => {
+      if (process.env.NODE_ENV !== "production") {
+        return true;
+      }
+
+      const raw = fs.readFileSync(path.join(sectionDir, file), "utf8");
+      const { data } = matter(raw);
+      return !data.draft;
+    })
     .map((file) => file.replace(/\.md$/, ""));
 }
 
@@ -38,7 +50,18 @@ export async function getPostBySlug(section: string, slug: string) {
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(fileContents);
 
-  const processed = await remark().use(gfm).use(html).process(content);
+  const processed = await remark()
+    .use(remarkGfm)
+    .use(remarkRehype)
+    .use(rehypePrettyCode, {
+      theme: {
+        light: "github-light",
+        dark: "github-dark",
+      },
+      keepBackground: true,
+    })
+    .use(rehypeStringify)
+    .process(content);
 
   return {
     slug,
@@ -51,84 +74,64 @@ export async function getPostBySlug(section: string, slug: string) {
     coverImage: data.coverImage as string | undefined,
     coverAlt: data.coverAlt as string | undefined,
     coverPosition: data.coverPosition as string | undefined,
+    draft: data.draft as boolean | undefined,
 
     contentHtml: processed.toString(),
   };
 }
 
 export function getAllPosts(section: string, cap?: number): PostMeta[] {
+  let posts: PostMeta[] = [];
+
   if (section === "all") {
     const sections = fs.readdirSync(postsDir).filter((f) => {
       const sectionPath = path.join(postsDir, f);
       return fs.statSync(sectionPath).isDirectory();
     });
 
-    let allPosts: PostMeta[] = [];
     for (const section of sections) {
-      const posts = getAllPosts(section);
-      allPosts = allPosts.concat(posts);
+      const section_posts = getAllPosts(section);
+      posts = posts.concat(section_posts);
     }
+  } else {
+    const sectionDir = path.join(postsDir, section);
+    const files = fs.readdirSync(sectionDir).filter((f) => f.endsWith(".md"));
 
-    // Sort newest first (swap a and b for oldest first)
-    allPosts.sort((a, b) => {
-      if (!a.pubDate) return 1;
-      if (!b.pubDate) return -1;
-      return b.pubDate.getTime() - a.pubDate.getTime();
+    posts = files.map((file) => {
+      const slug = file.replace(/\.md$/, "");
+      const raw = fs.readFileSync(path.join(sectionDir, file), "utf8");
+      const { data } = matter(raw);
+
+      return {
+        slug,
+        title: data.title as string,
+        type: data.type as "blog" | "news" | "essay",
+        pubDate: data.pubDate as Date | undefined,
+        updatedDate: data.updatedDate as Date | undefined,
+        tags: data.tags?.sort() as string[] | undefined,
+        description: data.description as string | undefined,
+
+        draft: data.draft as boolean | undefined,
+      };
     });
-
-    if (cap !== undefined) {
-      return allPosts.slice(0, cap);
-    }
-
-    return allPosts;
   }
 
-  const sectionDir = path.join(postsDir, section);
-  const files = fs.readdirSync(sectionDir).filter((f) => f.endsWith(".md"));
-
-  const posts = files.map((file) => {
-    const slug = file.replace(/\.md$/, "");
-    const raw = fs.readFileSync(path.join(sectionDir, file), "utf8");
-    const { data } = matter(raw);
-
-    return {
-      slug,
-      title: data.title as string,
-      type: data.type as "blog" | "news" | "essay",
-      pubDate: data.pubDate as Date | undefined,
-      updatedDate: data.updatedDate as Date | undefined,
-      // tags: data.tags?.sort() as string[] | undefined,
-    };
-  });
-
-  // Sort newest first (swap a and b for oldest first)
   return posts
     .sort((a, b) => {
       if (!a.pubDate) return 1;
       if (!b.pubDate) return -1;
       return b.pubDate.getTime() - a.pubDate.getTime();
     })
-    .slice(0, cap !== undefined ? cap : posts.length);
+    .slice(0, cap !== undefined ? cap : posts.length)
+    .filter(
+      (post) => (process.env.NODE_ENV == "production" ? !post.draft : true), // filter out drafts in production
+    );
 }
 
 export function getPostsCount(section: string): number {
-  if (section === "all") {
-    const sections = fs.readdirSync(postsDir).filter((f) => {
-      const sectionPath = path.join(postsDir, f);
-      return fs.statSync(sectionPath).isDirectory();
-    });
-
-    return sections.reduce((count, section) => {
-      const sectionDir = path.join(postsDir, section);
-      const files = fs.readdirSync(sectionDir).filter((f) => f.endsWith(".md"));
-      return count + files.length;
-    }, 0);
-  }
-
   const sectionDir = path.join(postsDir, section);
-  if (!fs.existsSync(sectionDir)) {
+  if (section !== "all" && !fs.existsSync(sectionDir)) {
     return 0;
   }
-  const files = fs.readdirSync(sectionDir).filter((f) => f.endsWith(".md"));
-  return files.length;
+  return getAllPosts(section).length;
 }

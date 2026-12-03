@@ -1,18 +1,12 @@
-import { Badge } from "@mantine/core";
+import { Badge, List, ListItem } from "@mantine/core";
 import Link from "next/link";
 import { getAllPosts } from "../../lib/posts";
-import { formatDate } from "../../lib/utils";
+import { formatDate, PostTypeToPathMap } from "../../lib/utils";
 
 const BadgeColors: Record<string, string> = {
   blog: "blue",
   news: "green",
   essay: "orange",
-};
-
-const PostPathMap: Record<string, string> = {
-  blog: "blogs",
-  news: "news",
-  essay: "essays",
 };
 
 const PostsList = ({
@@ -25,10 +19,10 @@ const PostsList = ({
   showType?: boolean;
 }) => {
   return (
-    <ul>
+    <List my="md" withPadding>
       {getAllPosts(type, cap).map((post) => (
-        <li key={post.slug}>
-          <Link href={`/${PostPathMap[post.type]}/${post.slug}`}>
+        <ListItem key={post.slug} mb="0.25em">
+          <Link href={`/${PostTypeToPathMap[post.type]}/${post.slug}`}>
             {post.title}
           </Link>
           {post.pubDate && (
@@ -42,9 +36,14 @@ const PostsList = ({
               {post.type.charAt(0).toUpperCase() + post.type.slice(1)}
             </Badge>
           )}
-        </li>
+          {post.draft && (
+            <Badge ml="sm" variant="outline" color="red">
+              Draft
+            </Badge>
+          )}
+        </ListItem>
       ))}
-    </ul>
+    </List>
   );
 };
 

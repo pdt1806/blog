@@ -1,5 +1,6 @@
 import { Badge, Box, Container, Image, Text, Title } from "@mantine/core";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getAllSlugs, getPostBySlug } from "../../../lib/posts";
 import { createPageMetadata } from "../../../lib/seo";
 import { formatDate } from "../../../lib/utils";
@@ -23,6 +24,10 @@ export async function generateMetadata({
   const { section, slug } = await params;
   const post = await getPostBySlug(section, slug);
 
+  if (process.env.NODE_ENV === "production" && post.draft) {
+    notFound();
+  }
+
   return createPageMetadata({
     title: post.title,
     description:
@@ -44,6 +49,10 @@ export default async function ArticlePage({
   const { section, slug } = await params;
   const post = await getPostBySlug(section, slug);
 
+  if (process.env.NODE_ENV === "production" && post.draft) {
+    notFound();
+  }
+
   return (
     <Box>
       {post.coverImage && (
@@ -63,6 +72,13 @@ export default async function ArticlePage({
         <Link href={`/${section}`} className="...">
           ← Back to {section.charAt(0).toUpperCase() + section.slice(1)}
         </Link>
+        {post.draft && (
+          <Box mt="md">
+            <Badge mr="xs" mt="xs" variant="filled" size="lg" color="red">
+              DRAFT
+            </Badge>
+          </Box>
+        )}
         {post.tags && post.tags.length > 0 && (
           <Box mt="md">
             {post.tags.map((tag) => (

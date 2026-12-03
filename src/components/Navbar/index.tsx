@@ -10,13 +10,16 @@ import {
   Flex,
   Group,
   ScrollArea,
+  Space,
   Text,
   useComputedColorScheme,
   useMantineColorScheme,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
+import { useDisclosure, useMounted } from "@mantine/hooks";
 import { MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
+import type { PostMeta } from "../../lib/posts";
+import { SearchBar } from "../SearchBar";
 import classes from "./index.module.css";
 
 const links = [
@@ -25,7 +28,7 @@ const links = [
   { link: "/essays", label: "Essays" },
 ];
 
-export function Navbar() {
+export function Navbar({ posts }: { posts: PostMeta[] }) {
   const [opened, { toggle, close }] = useDisclosure(false);
 
   const items = links.map((link) => (
@@ -40,9 +43,11 @@ export function Navbar() {
   ));
 
   const { setColorScheme } = useMantineColorScheme();
+  const mounted = useMounted();
   const computedColorScheme = useComputedColorScheme("light", {
     getInitialValueInEffect: true,
   });
+  const displayedColorScheme = mounted ? computedColorScheme : "light";
 
   const toggleTheme = () => {
     setColorScheme(computedColorScheme === "dark" ? "light" : "dark");
@@ -75,7 +80,7 @@ export function Navbar() {
           <Group ml={50} gap={5} className={classes.links} visibleFrom="sm">
             {items}
           </Group>
-          {/* search bar here */}
+          <SearchBar posts={posts} />
           <ActionIcon
             size="lg"
             variant="default"
@@ -83,7 +88,7 @@ export function Navbar() {
             onClick={toggleTheme}
             visibleFrom="sm"
           >
-            {computedColorScheme === "light" ? (
+            {displayedColorScheme === "light" ? (
               <SunIcon size={18} />
             ) : (
               <MoonIcon size={18} />
@@ -105,7 +110,8 @@ export function Navbar() {
         <ScrollArea mx="-md">
           <Flex direction="column" gap={0} align="stretch">
             <Divider mb="sm" />
-            {/* search bar here */}
+            <SearchBar posts={posts} onClick={close} inDrawer />
+            <Space h="sm" />
             {items}
             <Button
               mt="md"
@@ -117,7 +123,9 @@ export function Navbar() {
                 marginRight: "var(--mantine-spacing-md)",
               }}
             >
-              {computedColorScheme === "light" ? "Theme: Light" : "Theme: Dark"}
+              {displayedColorScheme === "light"
+                ? "Theme: Light"
+                : "Theme: Dark"}
             </Button>
           </Flex>
         </ScrollArea>

@@ -1,7 +1,9 @@
 import "@mantine/core/styles.css";
+import "@mantine/spotlight/styles.css";
 import type { Metadata } from "next";
 import Footer from "../components/Footer";
 import { Navbar } from "../components/Navbar";
+import { getAllPosts } from "../lib/posts";
 import "./globals.css";
 import Providers from "./providers";
 
@@ -47,13 +49,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const posts = getAllPosts("all");
+
   return (
     <html lang="en">
       <body
         style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
       >
         <Providers>
-          <Navbar />
+          <Navbar posts={posts} />
           <main style={{ flex: 1 }}>{children}</main>
           <Footer />
         </Providers>

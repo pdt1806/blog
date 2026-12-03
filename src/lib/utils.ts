@@ -10,3 +10,9 @@ export function formatDate(dateString: Date): string {
     day: "numeric",
   });
 }
+
+export const PostTypeToPathMap = {
+  blog: "blogs",
+  news: "news",
+  essay: "essays",
+};

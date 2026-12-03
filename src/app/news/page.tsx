@@ -1,4 +1,5 @@
 import { Container, Text, Title } from "@mantine/core";
+import PostsList from "../../components/PostsList";
 import { createPageMetadata } from "../../lib/seo";
 
 export const metadata = createPageMetadata({
@@ -17,6 +18,8 @@ const News = () => {
         honestly, do I even have any news to share? Probably not, but I'll keep
         this section updated if I ever do.
       </Text>
+
+      <PostsList type="news" />
     </Container>
   );
 };

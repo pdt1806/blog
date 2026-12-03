@@ -19,3 +19,30 @@ a {
   text-align: center;
   opacity: 0.65;
 }
+
+figure[data-rehype-pretty-code-figure] {
+  margin: var(--mantine-spacing-md);
+}
+
+figure[data-rehype-pretty-code-figure] pre {
+  overflow-x: auto;
+  border-radius: var(--mantine-radius-md);
+}
+
+figure[data-rehype-pretty-code-figure] pre code {
+  padding: var(--mantine-spacing-sm);
+  width: max-content;
+  min-width: 100%;
+}
+
+[data-mantine-color-scheme="dark"] code[data-theme*=" "],
+[data-mantine-color-scheme="dark"] code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+
+[data-mantine-color-scheme="light"] code[data-theme*=" "],
+[data-mantine-color-scheme="light"] code[data-theme*=" "] span {
+  color: var(--shiki-light);
+  background-color: var(--mantine-color-gray-0);
+}
