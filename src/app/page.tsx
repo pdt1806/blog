@@ -31,15 +31,15 @@ const Home = () => {
         essays, head over to the <Link href="/essays">Essays</Link> section.
       </Text>
       <Text mt="md">
-        To visit my personal website, click{" "}
+        Visit my{" "}
         <Link
           href="https://bennynguyen.dev"
           target="_blank"
           rel="noopener noreferrer"
         >
-          here
-        </Link>
-        .
+          personal website
+        </Link>{" "}
+        for more details about me.
       </Text>
       <Text mt="md">
         Thank you for visiting, and I hope you find something interesting and
