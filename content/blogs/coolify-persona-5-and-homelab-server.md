@@ -3,7 +3,7 @@ type: blog
 title: "Coolify, Persona 5, and Homelab Server"
 description:
 pubDate: 2026-12-19
-updatedDate:
+updatedDate: 2026-12-21
 tags: ["Homelab", "Gaming", "Movies"]
 ---
 
@@ -141,7 +141,7 @@ not that big of a concern yet. The bigger fish to fry, though, was the upload
 speed of my home internet, and the data cap that, if exceeded, could result in
 me paying extra bucks.
 
-## Fiber Internet and Public IP Address
+## Fiber Internet
 
 Let me start this last section of the blog by telling you what my experience was
 with Xfinity/Comcast: what an **evil, greedy** company and I'm mad I didn't move
